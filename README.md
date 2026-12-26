@@ -40,7 +40,24 @@ Se instalan en la computadora donde corre cada programa, no con este script:
 
 Pruébalos con una copia del proyecto, nunca durante un show.
 
-## Instalar
+## Instalar en Mac
+
+```bash
+git clone https://github.com/Arteknov/RESOURCES.git
+cd RESOURCES
+bash instalar-mac.sh --revisar   # dice qué haría, sin instalar nada
+bash instalar-mac.sh             # sistemas en vivo
+bash instalar-mac.sh --video     # además: skills, Manim, librosa, Blender y Rapier
+```
+
+| Mac | Qué se instala |
+|---|---|
+| Apple Silicon, macOS 15 o posterior | Todo |
+| Intel, o macOS anterior | Solo OSC, DMX por red, MVR y GDTF |
+
+Necesita unos 3 GB libres, u 8 GB con `--video`. Si falta algún programa usa [Homebrew](https://brew.sh). No pide contraseña de administrador.
+
+## Instalar en Linux o en la nube
 
 Requisitos: Ubuntu o Debian, Python 3.13, Node 20 o superior y git.
 

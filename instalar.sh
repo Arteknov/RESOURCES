@@ -6,18 +6,7 @@ set -euo pipefail
 DEST=${VIDEO_TOOLS_HOME:-$HOME/video-tools}
 SKILLS=$HOME/.claude/skills
 
-# Versiones probadas
-OPUSCAR=439b98af08b04400f8fd8a8dd19cd773c0c96532
-SHOTCRAFT=ab34074c46f78e9bce3ea8455203d5c684f136eb
-PIXELFX=5294518ce7c72e48b6100a744596e0acf57f2826
-PY_PKGS=(manim==0.22.1 librosa==1.1.0 bpy==5.3.1)
-# Sensores, luces, visión, subtítulos y shaders (entorno aparte: .venv-vivo)
-VIVO_PKGS=(
-  faster-whisper==1.2.1 mediapipe==1.5.0 moderngl==5.13.0
-  onnxruntime==1.32.0 pygdtf==1.4.5 pymvr==1.0.7 python-osc==2.0.1
-  sacn==1.11.0 stupidArtnet==1.6.0 supervision==0.34.3
-)
-RAPIER=@dimforge/rapier3d-compat@0.21.0
+. "$(cd "$(dirname "$0")" && pwd)/versiones.sh"
 
 for c in git node npm python3; do
   command -v "$c" >/dev/null || { echo "Falta $c" >&2; exit 1; }
@@ -61,7 +50,7 @@ pids=()
 ( [ -x .venv/bin/python ] || python3 -m venv .venv
   .venv/bin/pip install -q --disable-pip-version-check "${PY_PKGS[@]}" ) & pids+=($!)
 ( [ -x .venv-vivo/bin/python ] || python3 -m venv .venv-vivo
-  .venv-vivo/bin/pip install -q --disable-pip-version-check "${VIVO_PKGS[@]}" ) & pids+=($!)
+  .venv-vivo/bin/pip install -q --disable-pip-version-check "${VIVO_BASE[@]}" "${VIVO_IA[@]}" ) & pids+=($!)
 ( cd lemo-opuscar && { [ -x .venv/bin/python ] || python3 -m venv .venv; } &&
   .venv/bin/pip install -q --disable-pip-version-check -r requirements.txt ) & pids+=($!)
 ( cd lemo-opuscar && npm ci --no-audit --no-fund --loglevel=error ) & pids+=($!)
