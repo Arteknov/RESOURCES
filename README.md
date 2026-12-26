@@ -1,6 +1,8 @@
-# Herramientas de vídeo y animación para Claude Code
+# Herramientas de vídeo, animación y sistemas en vivo para Claude Code
 
-Instala 7 herramientas gratuitas con un solo script. Aquí no se copia su código: el script las descarga de sus repositorios originales, en versiones fijas.
+Instala herramientas gratuitas con un solo script. Aquí no se copia su código: el script las descarga de sus repositorios originales, en versiones fijas.
+
+## Vídeo y animación
 
 | Herramienta | Para qué sirve | Licencia |
 |---|---|---|
@@ -13,6 +15,30 @@ Instala 7 herramientas gratuitas con un solo script. Aquí no se copia su códig
 | [Rapier](https://github.com/dimforge/rapier) | Física 3D en JavaScript | Apache-2.0 |
 
 video-shotcraft usa [Remotion](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md), que tiene licencia propia y puede ser de pago para empresas.
+
+## Sistemas en vivo
+
+| Librerías | Para qué sirven | Licencia |
+|---|---|---|
+| python-osc | Mensajes OSC con TouchDesigner, Resolume y sensores | Dominio público |
+| sacn, stupidArtnet | Enviar DMX por red (sACN y Art-Net) | MIT |
+| pymvr, pygdtf | Leer planos de iluminación MVR y fichas GDTF | Ver cada proyecto |
+| mediapipe | Seguimiento de cuerpo, manos y cara | Apache-2.0 |
+| onnxruntime, supervision | Ejecutar modelos ONNX y contar o seguir objetos | MIT |
+| faster-whisper | Subtítulos y transcripción | MIT |
+| moderngl | Renderizar shaders GLSL desde Python | MIT |
+
+Van en su propio entorno: `~/video-tools/.venv-vivo/bin/python`. MediaPipe y faster-whisper necesitan descargar un modelo aparte. YOLO de Ultralytics no se incluye porque su licencia es AGPL-3.0.
+
+## Programas de escritorio
+
+Se instalan en la computadora donde corre cada programa, no con este script:
+
+- **TouchDesigner:** [TDMCP](https://github.com/TouchDesigner/TDMCP), oficial y en beta. Necesita TouchDesigner 2025.33230 o posterior.
+- **Resolume:** [servidores MCP](https://resolume.com/support/es/mcp-servers) oficiales, desde la versión 7.26.
+- **Blender:** [conector para Claude](https://claude.com/connectors/blender).
+
+Pruébalos con una copia del proyecto, nunca durante un show.
 
 ## Instalar
 

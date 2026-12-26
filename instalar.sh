@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala 7 herramientas de vídeo y animación para Claude Code (Ubuntu/Debian).
+# Instala herramientas de vídeo, animación y sistemas en vivo para Claude Code (Ubuntu/Debian).
 # Uso: bash instalar.sh        Carpeta de destino: $VIDEO_TOOLS_HOME (por defecto ~/video-tools)
 set -euo pipefail
 
@@ -11,6 +11,12 @@ OPUSCAR=439b98af08b04400f8fd8a8dd19cd773c0c96532
 SHOTCRAFT=ab34074c46f78e9bce3ea8455203d5c684f136eb
 PIXELFX=5294518ce7c72e48b6100a744596e0acf57f2826
 PY_PKGS=(manim==0.22.1 librosa==1.1.0 bpy==5.3.1)
+# Sensores, luces, visión, subtítulos y shaders (entorno aparte: .venv-vivo)
+VIVO_PKGS=(
+  faster-whisper==1.2.1 mediapipe==1.5.0 moderngl==5.13.0
+  onnxruntime==1.32.0 pygdtf==1.4.5 pymvr==1.0.7 python-osc==2.0.1
+  sacn==1.11.0 stupidArtnet==1.6.0 supervision==0.34.3
+)
 RAPIER=@dimforge/rapier3d-compat@0.21.0
 
 for c in git node npm python3; do
@@ -54,6 +60,8 @@ echo "== Dependencias (en paralelo)"
 pids=()
 ( [ -x .venv/bin/python ] || python3 -m venv .venv
   .venv/bin/pip install -q --disable-pip-version-check "${PY_PKGS[@]}" ) & pids+=($!)
+( [ -x .venv-vivo/bin/python ] || python3 -m venv .venv-vivo
+  .venv-vivo/bin/pip install -q --disable-pip-version-check "${VIVO_PKGS[@]}" ) & pids+=($!)
 ( cd lemo-opuscar && { [ -x .venv/bin/python ] || python3 -m venv .venv; } &&
   .venv/bin/pip install -q --disable-pip-version-check -r requirements.txt ) & pids+=($!)
 ( cd lemo-opuscar && npm ci --no-audit --no-fund --loglevel=error ) & pids+=($!)
@@ -67,5 +75,15 @@ echo "== Comprobación"
 .venv/bin/python -c 'import manim, librosa; print("manim", manim.__version__, "| librosa", librosa.__version__)'
 .venv/bin/python -c 'import bpy; print("blender", bpy.app.version_string)'
 node -e 'import("@dimforge/rapier3d-compat").then(async m => { await m.default.init(); console.log("rapier", m.default.version()) })'
+PYTHONWARNINGS=ignore .venv-vivo/bin/python - <<'PY'
+import importlib, socket
+for m in ("sacn", "stupidArtnet", "pymvr", "pygdtf", "moderngl", "onnxruntime", "mediapipe", "faster_whisper", "supervision"):
+    importlib.import_module(m)
+from pythonosc.udp_client import SimpleUDPClient
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.bind(("127.0.0.1", 0)); s.settimeout(3)
+SimpleUDPClient("127.0.0.1", s.getsockname()[1]).send_message("/arteknov/prueba", 1.0)
+assert s.recv(99).startswith(b"/arteknov/prueba")
+print("sistemas en vivo: librerías cargadas, OSC local correcto")
+PY
 for s in lemo-opuscar video-shotcraft pixelfx; do [ -f "$SKILLS/$s/SKILL.md" ] && echo "skill $s"; done
 echo "Listo en $DEST. Si Claude Code no ve las skills, reinícialo."
