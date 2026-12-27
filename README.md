@@ -30,21 +30,27 @@ video-shotcraft usa [Remotion](https://github.com/remotion-dev/remotion/blob/mai
 
 Van en su propio entorno: `~/video-tools/.venv-vivo/bin/python`. MediaPipe y faster-whisper necesitan descargar un modelo aparte. YOLO de Ultralytics no se incluye porque su licencia es AGPL-3.0.
 
-## Web y shaders
+## Skills por tema
 
-| Skills | Para qué sirven | Licencia |
-|---|---|---|
-| [threejs-skills](https://github.com/CloudAI-X/threejs-skills) (6 de 18) | Three.js: bases, geometría, shaders, texturas, posprocesado y rendimiento | MIT |
-| [gsap-skills](https://github.com/greensock/gsap-skills) (4 de 8) | GSAP, oficial: animación, secuencias, scroll y rendimiento | MIT |
-| [web-quality-skills](https://github.com/addyosmani/web-quality-skills) (3 de 6) | SEO, velocidad de carga y accesibilidad | MIT |
+| Tema | Skills | Para qué sirven | Licencia |
+|---|---|---|---|
+| `web` | [threejs-skills](https://github.com/CloudAI-X/threejs-skills) (6) | Three.js: geometría, shaders, texturas, posprocesado y rendimiento | MIT |
+| `web` | [gsap-skills](https://github.com/greensock/gsap-skills) (4) | GSAP, oficial: animación, secuencias y scroll | MIT |
+| `web` | [web-quality-skills](https://github.com/addyosmani/web-quality-skills) (3) | SEO, velocidad de carga y accesibilidad | MIT |
+| `envivo` | [audiovisual-production-skills](https://github.com/rheadsh/audiovisual-production-skills) (5) | TouchDesigner: shaders, vértices, partículas (POPs) y Python. Sonido con SuperCollider | MIT |
+| `hardware` | [arduino-skills](https://github.com/wedsamuel1230/arduino-skills) (6) | Arduino y ESP32: sensores, control, red inalámbrica, conexiones, energía y seguridad | MIT |
+| `ciencia` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) (1) | Tellurium: simular reacciones bioquímicas y usar sus ritmos como señal | MIT |
 
 Se instalan aparte. Solo hace falta git, en Mac o Linux:
 
 ```bash
-bash instalar-web.sh
+bash instalar-skills.sh                    # todas
+bash instalar-skills.sh envivo hardware    # solo algunos temas
 ```
 
-Son guías técnicas para Claude. En piezas de Arteknov, el aspecto lo decide la guía de línea visual.
+Son guías técnicas para Claude; los programas que usan (TouchDesigner, SuperCollider, Tellurium) se instalan aparte. En piezas de Arteknov, el aspecto lo decide la guía de línea visual.
+
+Holografía, naturaleza y otras referencias: [CANDIDATAS.md](CANDIDATAS.md).
 
 ## Programas de escritorio
 
