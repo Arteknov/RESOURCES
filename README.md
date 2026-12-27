@@ -30,6 +30,22 @@ video-shotcraft usa [Remotion](https://github.com/remotion-dev/remotion/blob/mai
 
 Van en su propio entorno: `~/video-tools/.venv-vivo/bin/python`. MediaPipe y faster-whisper necesitan descargar un modelo aparte. YOLO de Ultralytics no se incluye porque su licencia es AGPL-3.0.
 
+## Web y shaders
+
+| Skills | Para qué sirven | Licencia |
+|---|---|---|
+| [threejs-skills](https://github.com/CloudAI-X/threejs-skills) (6 de 18) | Three.js: bases, geometría, shaders, texturas, posprocesado y rendimiento | MIT |
+| [gsap-skills](https://github.com/greensock/gsap-skills) (4 de 8) | GSAP, oficial: animación, secuencias, scroll y rendimiento | MIT |
+| [web-quality-skills](https://github.com/addyosmani/web-quality-skills) (3 de 6) | SEO, velocidad de carga y accesibilidad | MIT |
+
+Se instalan aparte. Solo hace falta git, en Mac o Linux:
+
+```bash
+bash instalar-web.sh
+```
+
+Son guías técnicas para Claude. En piezas de Arteknov, el aspecto lo decide la guía de línea visual.
+
 ## Programas de escritorio
 
 Se instalan en la computadora donde corre cada programa, no con este script:
@@ -75,6 +91,7 @@ Pídeselo a Claude con tus palabras:
 
 - «Haz un corto estilo art déco sobre mi estudio con Opuscar»
 - «Haz un vídeo de producto de mi web con video-shotcraft»
+- «Revisa el SEO y la velocidad de mi web»
 - «Crea una explosión pixel art y expórtala como sprite sheet»
 
 Para usar Manim, librosa o Blender directamente: `~/video-tools/.venv/bin/python`.

@@ -8,3 +8,7 @@ PY_PKGS=(manim==0.22.1 librosa==1.1.0 bpy==5.3.1)
 VIVO_BASE=(pygdtf==1.4.5 pymvr==1.0.7 python-osc==2.0.1 sacn==1.11.0 stupidArtnet==1.6.0)
 VIVO_IA=(faster-whisper==1.2.1 mediapipe==1.5.0 moderngl==5.13.0 onnxruntime==1.32.0 supervision==0.34.3)
 RAPIER=@dimforge/rapier3d-compat@0.21.0
+# Skills para la web (instalar-web.sh)
+THREEJS_SKILLS=9dd1234d3a3bbc23be6d0d46bce63c2962b940c6
+GSAP_SKILLS=aed9cfd3277740755f6bfc1155c7aa645403b760
+WEB_QUALITY=afa8da942115f2961fdbfa80807ea0b232ff6c00
