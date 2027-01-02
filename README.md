@@ -52,6 +52,28 @@ Son guías técnicas para Claude; los programas que usan (TouchDesigner, SuperCo
 
 Holografía, naturaleza y otras referencias: [CANDIDATAS.md](CANDIDATAS.md).
 
+## Agentes y plugins
+
+| Herramienta | Para qué sirve | Licencia |
+|---|---|---|
+| [ponytail](https://github.com/DietrichGebert/ponytail) | Plugin: escribir el mínimo código necesario | MIT |
+| [pstack](https://github.com/cursor/plugins) | Plugin: rigor de ingeniería. Lanza subagentes y gasta más | MIT |
+| [gstack](https://github.com/garrytan/gstack) | Skills `gstack-…`: producto, revisión y publicación | MIT |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Plugin: memoria entre sesiones. **Se instala apagado** | Apache-2.0 |
+| [SkillSpector](https://github.com/NVIDIA/skillspector) | Revisar la seguridad de una skill antes de instalarla | Apache-2.0 |
+| [Agent Reach](https://github.com/Panniantong/Agent-Reach) | Leer YouTube, GitHub y otras plataformas, sin publicar | MIT |
+
+```bash
+bash instalar-agentes.sh                      # todos
+bash instalar-agentes.sh ponytail skillspector   # solo algunos
+```
+
+En Mac o Linux. Necesita Claude Code y git; gstack pide además [Bun](https://bun.sh), y SkillSpector y Agent Reach, [uv](https://docs.astral.sh/uv). Los plugins se instalan en su versión actual, no en una fija.
+
+- **gstack, pstack y las skills de Matt Pocock se solapan.** Si dan instrucciones contradictorias: `claude plugin disable pstack@cursor-plugins`.
+- **claude-mem** registra todo lo que hace Claude, también datos de clientes. Para encenderlo: `npx claude-mem install --provider claude` y después `npx claude-mem telemetry disable`.
+- **Agent Reach** puede reutilizar las sesiones abiertas en el navegador. No conectarlo al Instagram de Arteknov.
+
 ## Programas de escritorio
 
 Se instalan en la computadora donde corre cada programa, no con este script:

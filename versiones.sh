@@ -15,3 +15,7 @@ WEB_QUALITY=afa8da942115f2961fdbfa80807ea0b232ff6c00
 AV_SKILLS=8616953f90933cd25205c77b40f5db0a94b46f74
 ARDUINO_SKILLS=d2cd583802bae500ab8b39f3902e4be25e9b1f13
 CIENCIA_SKILLS=e4e38c16181e688f379e7fbe287a9fae882b447d
+# Agentes (instalar-agentes.sh). Los plugins se instalan en su versión actual.
+GSTACK=436b2ef00e3b70a6f2389bf45a8fcd1e819e4b9b
+SKILLSPECTOR=skillspector==2.14.0
+AGENT_REACH=https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.3/agent-reach.zip
